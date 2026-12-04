@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>try{var t=localStorage.getItem("ilmi-theme");document.documentElement.setAttribute("data-mode",t==="dark"?"dark":"light");}catch(e){document.documentElement.setAttribute("data-mode","light");}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Achmad Ilmi Arya Putra</title>
@@ -13,10 +14,10 @@
    COLOUR sky gradient, teal water #1f7a8c leading, sunflower #ffb627 joy, coral #e8613c accent, leaf #5aa469
    TYPE   Plus Jakarta Sans 800 display + Plus Jakarta Sans text
    LAYOUT hero: name and promise left, photo right, bridge band full width; phone stacks photo, name, text */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1820);--ink:light-dark(#1c2530,#eef3f7);--soft:light-dark(#556272,#a7b4c2);--line:light-dark(#e3eaf0,#24323e);--panel:light-dark(#f3f8fa,#13212b);--sea:light-dark(#1f7a8c,#5cc3d4);--seaD:#1f7a8c;--sun:#ffb627;--coral:light-dark(#d9532f,#ff8a66);--leaf:#5aa469;--sky1:light-dark(#d9f0fa,#14304a);--sky2:light-dark(#fff4dc,#22344a);--sunTint:light-dark(#fff3d6,#2a2a1c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0e1820);--ink:light-dark(#1c2530,#eef3f7);--soft:light-dark(#556272,#a7b4c2);--line:light-dark(#e3eaf0,#24323e);--panel:light-dark(#f3f8fa,#13212b);--sea:light-dark(#1f7a8c,#5cc3d4);--seaD:#1f7a8c;--sun:#ffb627;--coral:light-dark(#d9532f,#ff8a66);--leaf:#5aa469;--sky1:light-dark(#d9f0fa,#14304a);--sky2:light-dark(#fff4dc,#22344a);--sunTint:light-dark(#fff3d6,#2a2a1c)}
+html:root[data-mode=light]{color-scheme:light!important}html:root[data-mode=dark]{color-scheme:dark!important}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:120px}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 .wm{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
@@ -30,12 +31,36 @@ a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(44px,6.5vw,96px) max(5vw,16px)}
 .lede{color:var(--soft);max-width:62ch;font-size:17px;margin-bottom:32px}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:12px max(5vw,16px)}
-nav b{font-weight:800;margin-right:auto;font-size:17px}
-nav b i{font-style:normal;color:var(--sun)}
-nav a{text-decoration:none;font-size:14.5px;color:var(--soft);padding:6px 0;font-weight:500}
-nav a:hover,nav a:focus-visible{color:var(--sea)}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:box-shadow .3s,border-color .3s}
+nav.scrolled{border-color:var(--line);box-shadow:0 8px 24px rgba(16,40,60,.08)}
+nav .wrap{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:17px;flex:none}
+.brand img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--sun)}
+.brand i{font-style:normal;color:var(--sun)}
+.links{display:flex;gap:2px;margin:0 auto;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--panel) 85%,transparent);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;text-decoration:none;font-size:14px;font-weight:600;color:var(--soft);padding:7px 14px;border-radius:999px;transition:background .25s,color .25s}
+.links a:hover{color:var(--ink);background:var(--bg)}
+.links a.on{color:#fff;background:var(--seaD)}
+.links a:focus-visible,.navcta:focus-visible,.brand:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.navr{display:flex;align-items:center;gap:8px;flex:none}
+.navcta{text-decoration:none;font-size:14px;font-weight:700;color:#3a2a00;background:var(--sun);padding:9px 16px;border-radius:999px;box-shadow:0 4px 12px color-mix(in srgb,var(--sun) 40%,transparent);transition:transform .2s}
+.navcta:hover{transform:translateY(-1px)}
+.navprog{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:transparent}
+.navprog i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--leaf),var(--sea),var(--sun));border-radius:0 3px 3px 0}
+@media(max-width:980px){nav .wrap{flex-wrap:wrap;row-gap:8px}.links{order:3;flex:1 1 100%;margin:0}.navr{margin-left:auto}}
+@media(max-width:600px){nav .wrap{gap:8px}.brand{gap:8px}.brand img{width:30px;height:30px}.brand span{font-size:15px}.navr{gap:6px}.navr .themebtn{width:36px;height:36px;margin:0}.navcta{padding:8px 11px;font-size:12.5px}.links a{font-size:13px;padding:6px 11px}}
+@media(max-width:360px){.brand span{display:none}}
+.themebtn{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;margin-left:4px}
+.themebtn:hover{border-color:var(--sea);color:var(--sea)}
+.navli{text-decoration:none}
+.navli:hover{background:#0a66c2;border-color:#0a66c2;color:#fff}
+.themebtn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.themebtn svg{width:19px;height:19px}
+.themebtn .sun{display:none}
+:root[data-mode=dark] .themebtn .sun{display:block}
+:root[data-mode=dark] .themebtn .moon{display:none}
+
 .hero{position:relative;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 100%);overflow:hidden}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(32px,5vw,72px) max(5vw,16px) clamp(8px,2vw,24px)}
 .hi{display:inline-flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--bg) 75%,transparent);border-radius:999px;padding:6px 16px 6px 8px;font-size:14.5px;font-weight:600;margin-bottom:18px}
@@ -70,7 +95,14 @@ nav a:hover,nav a:focus-visible{color:var(--sea)}
 @keyframes cross{from{transform:translateX(0)}to{transform:translateX(300px)}}
 @keyframes drift{from{transform:translateX(-10px)}to{transform:translateX(10px)}}
 .stats{background:var(--seaD);color:#fff}
-.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:20px 28px;padding:30px max(5vw,16px)}
+.stats{background:linear-gradient(135deg,#2a93a5,#1f7a8c 55%,#17606f)}
+.stats .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding:30px max(5vw,16px)}
+.stats .wrap>div{background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:16px 16px 14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);transition:transform .25s,background .25s}
+.stats .wrap>div:hover{transform:translateY(-3px);background:linear-gradient(145deg,rgba(255,255,255,.26),rgba(255,255,255,.08))}
+.stats strong{margin-bottom:6px;font-size:clamp(26px,2.6vw,36px);white-space:nowrap}
+.stats span{font-size:13.5px;line-height:1.45;display:block}
+@media(max-width:1000px){.stats .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stats strong{display:block;font-weight:800;font-size:clamp(30px,3.6vw,42px);line-height:1;color:var(--sun)}
 .stats span{font-size:14.5px;color:#dff1f4}
 .unique{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -128,6 +160,13 @@ nav a:hover,nav a:focus-visible{color:var(--sea)}
 @keyframes flow{to{stroke-dashoffset:-6.4}}
 @keyframes pulse{0%{opacity:.7;transform:scale(.92)}100%{opacity:0;transform:scale(1.35)}}
 @media(max-width:600px){.orbit{aspect-ratio:auto;display:grid;gap:10px;max-width:none}.orbit>svg{display:none}.core,.orb{position:static;translate:none;width:auto}.core{aspect-ratio:auto;border-radius:16px;padding:16px;box-shadow:none}.core::after{display:none}.orb{flex-direction:row;align-items:flex-start;gap:12px;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);text-align:left}.orb .ic{flex:none;width:46px;height:46px}.orb .ic svg{width:22px;height:22px}.orb .t{text-align:left}.orb .d{display:block;font-size:13.5px;color:var(--soft);font-weight:400;margin-top:2px}.panel{display:none}}
+.hl{color:var(--sea)}
+.lead-b{color:var(--ink);font-weight:700}
+.mk{font-style:normal;color:var(--ink);font-weight:600;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--sun) 55%,transparent) 62%)}
+.core{background:radial-gradient(circle at 35% 30%,#2fa3b5,#1f7a8c 60%,#17606f)!important;color:#fff!important;box-shadow:0 0 0 8px color-mix(in srgb,var(--sun) 45%,transparent),0 0 0 16px color-mix(in srgb,var(--sun) 15%,transparent),0 14px 30px rgba(16,40,60,.2)!important}
+.core b{color:#fff}
+.core span{color:#e6f6f8}
+.core::after{border-color:var(--sun)!important}
 .how{margin:0;padding-left:20px}
 .how li{margin-bottom:10px}
 .how li::marker{color:var(--coral)}
@@ -310,22 +349,28 @@ footer .open i{flex:none;width:10px;height:10px;border-radius:50%;background:#5e
 @media(max-width:900px){.why{grid-template-columns:minmax(0,1fr)}.why>div{display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:12px;align-items:center}.why span{grid-row:span 2;margin:0}}
 @media(max-width:1000px){.unique{grid-template-columns:repeat(2,minmax(0,1fr))}.path{grid-template-columns:repeat(3,minmax(0,1fr))}.st:nth-child(3)::after{display:none}.globe{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}.when .logo{width:60px;height:60px}.when .logo.wide{width:150px;height:56px}.b1{left:-10%}.b2{right:-6%}.two,footer .wrap,.award,.unique{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr);gap:8px;padding-left:30px}.jobs::before{left:6px}.job::before{left:0;top:14px}.when{padding-top:6px}.jcard::before{display:none}.jcard{padding:16px 16px}}
-@media(max-width:600px){nav a{font-size:13.5px}.path{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.st:not(:last-child)::after{display:none}.hub{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.node.me{grid-column:1/-1;order:-1}.hero .wrap{grid-template-columns:minmax(0,1fr)}.sunframe{width:190px;order:-1;justify-self:start;margin:10px 0 6px 14px}.badge{display:none}}
+@media(max-width:600px){.path{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.st:not(:last-child)::after{display:none}.hub{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.node.me{grid-column:1/-1;order:-1}.hero .wrap{grid-template-columns:minmax(0,1fr)}.sunframe{width:190px;order:-1;justify-self:start;margin:10px 0 6px 14px}.badge{display:none}}
 </style>
 </head>
 <body>
-<nav aria-label="Main"><div class="wrap">
-  <b>Achmad Ilmi<i>.</i></b>
-  <a href="#different">What I bring</a>
-  <a href="#global">Global teams</a>
-  <a href="#experience">Experience</a>
-  <a href="#projects">Projects</a>
-  <a href="#skills">Skills</a>
-  <a href="#education">Education</a>
-  <a href="#contact">Contact</a>
-</div></nav>
+<nav aria-label="Main" id="topnav"><div class="wrap">
+  <a class="brand" href="#top"><img src="profile.jpg" alt="" width="34" height="34"><span>Achmad Ilmi<i>.</i></span></a>
+  <div class="links" id="navLinks">
+    <a href="#different">What I bring</a>
+    <a href="#global">Global teams</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+  </div>
+  <div class="navr">
+    <a class="themebtn navli" href="https://www.linkedin.com/in/achmadilmi" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5v6M8 7.5v.01M12 16.5v-3.5a2.25 2.25 0 0 1 4.5 0v3.5M12 10.5v6"/></svg></a>
+    <a class="navcta" href="#contact">Contact me</a>
+    <button type="button" class="themebtn" id="themeBtn" aria-label="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+</div><div class="navprog" aria-hidden="true"><i id="progBar"></i></div></nav>
 
-<header class="hero">
+<header class="hero" id="top">
   <div class="wrap">
     <div>
       <div class="hi"><i></i><span>Hello, I’m Ilmi<small>East Java, Indonesia</small></span></div>
@@ -373,7 +418,7 @@ footer .open i{flex:none;width:10px;height:10px;border-radius:50%;background:#5e
 </header>
 
 <section class="stats" aria-label="Highlights"><div class="wrap">
-  <div><strong>5+ years</strong><span>in R&amp;D and process engineering</span></div>
+  <div><strong>5+</strong><span>years in R&amp;D and process engineering</span></div>
   <div><strong>27</strong><span>objectives delivered in 2024–2026, all rated “Achieved Expectations”</span></div>
   <div><strong>78</strong><span>key results completed in 2024–2026</span></div>
   <div><strong>80+</strong><span>pilot-scale trials designed and run</span></div>
@@ -382,8 +427,8 @@ footer .open i{flex:none;width:10px;height:10px;border-radius:50%;background:#5e
 </div></section>
 
 <section class="band" id="different"><div class="wrap">
-  <h2>What I bring to a team</h2>
-  <p class="lede">Six strengths that help teams turn research into reliable, scalable processes, from the first trial to everyday use.</p>
+  <h2>What I <span class="hl">bring</span> to a team</h2>
+  <p class="lede"><b class="lead-b">Six strengths</b> that help teams turn <em class="mk">research into reliable, scalable processes</em>, from the first trial to everyday use.</p>
   <div class="unique">
     <div class="u"><svg viewBox="0 0 48 48"><path d="M6 34Q24 10 42 34" stroke="#5aa469" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M4 34h40" stroke="#e8613c" stroke-width="5" stroke-linecap="round"/></svg><h3>Turning research goals into results</h3><p>I translate scientific and product goals into clear technical plans that deliver measurable improvements.</p></div>
     <div class="u"><svg viewBox="0 0 48 48"><circle cx="6" cy="24" r="5" fill="#ffb627"/><circle cx="18" cy="24" r="5" fill="#ffb627"/><circle cx="30" cy="24" r="5" fill="#ffb627"/><circle cx="42" cy="24" r="5" fill="#e8613c"/></svg><h3>Bench to pilot plant to real-world use</h3><p>I scale ideas from the lab and pilot plant into manufacturing and field applications.</p></div>
@@ -395,22 +440,22 @@ footer .open i{flex:none;width:10px;height:10px;border-radius:50%;background:#5e
 </div></section>
 
 <section class="band alt" id="method"><div class="wrap">
-  <h2>How I cross the bridge</h2>
-  <p class="lede">A calm, repeatable path from a research question to a process or product that holds its quality.</p>
+  <h2>How I cross the <span class="hl">bridge</span></h2>
+  <p class="lede"><b class="lead-b">A calm, repeatable path</b> from a <em class="mk">research question</em> to a <em class="mk">process or product that holds its quality</em>.</p>
   <div class="path">
     <div class="st" style="--c:#5aa469;--i:0"><div class="sh"><b>1</b><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M20 9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-3-3h-3"/></svg></span></div><h3>Listen &amp; define</h3><p>Consult global scientists, engineers and stakeholders, then turn their needs into clear specifications and targets.</p></div>
     <div class="st" style="--c:#8aa83f;--i:1"><div class="sh"><b>2</b><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span></div><h3>Design the trial</h3><p>Use Design of Experiments (DoE) to choose the key process variables and plan controlled trials.</p></div>
-    <div class="st" style="--c:#e3a21a;--i:2"><div class="sh"><b>3</b><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg></span></div><h3>Build &amp; commission</h3><p>Source, install and commission the machines and equipment required for pilot trials and scale-up.</p></div>
+    <div class="st" style="--c:#e3a21a;--i:2"><div class="sh"><b>3</b><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg></span></div><h3>Build &amp; commission</h3><p>Source, install and commission the machines and equipment needed for pilot trials.</p></div>
     <div class="st" style="--c:#e8793c;--i:3"><div class="sh"><b>4</b><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 14h9"/></svg></span></div><h3>Run &amp; evaluate</h3><p>Run pilot trials and evaluate product quality, sensory attributes and shelf life.</p></div>
     <div class="st" style="--c:#2a9aa8;--i:4"><div class="sh"><b>5</b><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V14M10 20V9M16 20v-6M22 20V5"/><path d="M3 10l6-5 6 4 7-6"/></svg></span></div><h3>Learn from data</h3><p>Analyse results statistically, find trends and root causes, then choose the best settings.</p></div>
-    <div class="st" style="--c:#1f7a8c;--i:5"><div class="sh"><b>6</b><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 17V7M8 11l4-4 4 4"/></svg></span></div><h3>Validate &amp; scale up</h3><p>Confirm performance under GMP, HACCP and HSE, then scale up for real-world use.</p></div>
+    <div class="st" style="--c:#1f7a8c;--i:5"><div class="sh"><b>6</b><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 17V7M8 11l4-4 4 4"/></svg></span></div><h3>Validate &amp; scale up</h3><p>Confirm performance under GMP, HACCP and HSE, then scale the proven process up from pilot to real-world use.</p></div>
   </div>
 </div></section>
 
 <section class="band" id="global"><div class="wrap globe">
   <div>
-    <h2>Bridging people across the world</h2>
-    <p class="lede">Great research only matters when it works in practice. I bring global scientists, engineers and partners onto one plan, then run the trials hands-on and turn the results into practical recommendations for the pilot plant and the field.</p>
+    <h2><span class="hl">Bridging</span> people across the world</h2>
+    <p class="lede"><b class="lead-b">Great research only matters when it works in practice.</b> I bring <em class="mk">global scientists, engineers and partners</em> onto one plan, then <em class="mk">run the trials hands-on</em> and turn the results into <em class="mk">practical recommendations</em> for the pilot plant and the field.</p>
     <div class="orbit" id="orbit">
         <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" class="ring"/><line x1="50" y1="50" x2="50.00" y2="12.00" data-i="0"/><line x1="50" y1="50" x2="74.43" y2="20.89" data-i="1"/><line x1="50" y1="50" x2="87.42" y2="43.40" data-i="2"/><line x1="50" y1="50" x2="82.91" y2="69.00" data-i="3"/><line x1="50" y1="50" x2="63.00" y2="85.71" data-i="4"/><line x1="50" y1="50" x2="37.00" y2="85.71" data-i="5"/><line x1="50" y1="50" x2="17.09" y2="69.00" data-i="6"/><line x1="50" y1="50" x2="12.58" y2="43.40" data-i="7"/><line x1="50" y1="50" x2="25.57" y2="20.89" data-i="8"/></svg>
         <div class="core"><b>Me</b><span>Process engineer<br>&amp; technical link</span></div>
@@ -496,7 +541,7 @@ footer .open i{flex:none;width:10px;height:10px;border-radius:50%;background:#5e
     <article class="card"><div class="gal g2"><figure><img src="p04.jpg" alt="Solar bubble dryer trial for smoke-free drying" loading="lazy"><figcaption>Solar bubble dryer trial for smoke-free drying</figcaption></figure><figure><img src="s02.jpg" alt="Greenhouse dryer built for low-cost drying trials" loading="lazy"><figcaption>Greenhouse dryer built for low-cost drying trials</figcaption></figure></div><div class="body"><small>Process R&amp;D</small><h3>Low-cost drying technology</h3><p>Modified greenhouse dryers and adjusted solar bubble dryers for smoke-free drying, then compared them with existing commercial field cocoa dryers and pre-treatments such as bean washing. CFD support from the modelling team and trials under simulated poor weather guided each design change.</p><div class="out">Faster drying with quality held</div></div></article>
     <article class="card"><div class="gal g2"><figure><img src="d02.jpg" alt="Power BI waste dashboard fed by field data collected in KoboToolbox" loading="lazy"><figcaption>Power BI waste dashboard fed by KoboToolbox field data</figcaption></figure><figure><img src="d01.jpg" alt="PHP Data Tracker app in QuickBase for fermentation and drying trials" loading="lazy" style="object-position:left top"><figcaption>QuickBase data tracker for fermentation and drying trials</figcaption></figure></div><div class="body"><small>Digital &amp; data</small><h3>Research data systems</h3><p>Redesigned the QuickBase trial tracker for quicker entry and traceability, built a Power BI waste dashboard fed by KoboToolbox field data, and worked with the modelling team to connect a field data app to QuickBase.</p><div class="out">Cleaner data, quicker decisions</div></div></article>
     <article class="card"><div class="gal g2"><figure><img src="p02.jpg" alt="Benchmarking HSE global standards at a cheese manufacturing site" loading="lazy"><figcaption>Benchmarking HSE global standards at a cheese manufacturing site</figcaption></figure><figure><img src="p03.jpg" alt="Benchmarking a cocoa manufacturer’s bean-to-bar process and warehouse" loading="lazy"><figcaption>Benchmarking a cocoa manufacturer’s bean-to-bar process and warehouse</figcaption></figure></div><div class="body"><small>Quality &amp; safety</small><h3>HSE compliance programme</h3><p>Coordinated site HSE self-assessments, wrote missing machine-guarding and LOTO documents, trained internal and contractor teams, and benchmarked practices at external manufacturing sites.</p><div class="out">Zero incidents during re-installations</div></div></article>
-    <article class="card"><div class="gal g2"><figure><img src="p15.jpg" alt="Field survey with farmers on their fermentation and drying" loading="lazy"><figcaption>Field survey with farmers on their fermentation and drying</figcaption></figure><figure><img src="p08.jpg" alt="Visiting farmers’ greenhouse dryers and field trials" loading="lazy"><figcaption>Visiting farmers’ greenhouse dryers and field trials</figcaption></figure></div><div class="body"><small>Scale-up &amp; implementation</small><h3>From pilot plant to real-world use</h3><p>Turned validated pilot-plant processes into practical solutions for real-world use: process conditions and equipment requirements for scale-up to manufacturing, and low-cost equipment and quality standards for smallholder farmers. Surveys of farmers’ fermentation and post-harvest practices in East Java and Sulawesi helped shape the requirements.</p><div class="out">R&amp;D results used in practice</div></div></article>
+    <article class="card"><div class="gal g2"><figure><img src="p15.jpg" alt="Field survey with farmers on their fermentation and drying" loading="lazy"><figcaption>Field survey with farmers on their fermentation and drying</figcaption></figure><figure><img src="p08.jpg" alt="Visiting farmers’ greenhouse dryers and field trials" loading="lazy"><figcaption>Visiting farmers’ greenhouse dryers and field trials</figcaption></figure></div><div class="body"><small>Scale-up &amp; implementation</small><h3>Field survey &amp; scale-up of fermentation and drying</h3><p>Surveyed farmers across different regions of Indonesia on their fermentation and drying practices, then scaled our best bench-scale variables into field trials to test them under real conditions. Validated procedures became low-cost equipment and quality standards farmers could apply in their own fermentation areas and greenhouses.</p><div class="out">Bench-scale results proven in real-world use</div></div></article>
     <article class="card"><div class="gal g2"><figure><img src="p05.jpg" alt="Depulper under construction at the vendor’s workshop" loading="lazy"><figcaption>Depulper under construction at the vendor’s workshop</figcaption></figure><figure><img src="p12.jpg" alt="Depulper after commissioning at our site" loading="lazy"><figcaption>Depulper after commissioning at our site</figcaption></figure></div><div class="body"><small>Equipment validation</small><h3>Pilot equipment commissioning</h3><p>Translated our R&amp;D requirements into the design and construction of a new depulper with the vendor, then validated it on site by testing speed, paddle type, washing and run time against bean quality. Followed by re-commissioning the pilot fermenters, managing warranty and spare parts throughout.</p><div class="out">Reliable equipment, zero safety incidents</div></div></article>
     <article class="card"><div class="gal g2"><figure><img src="p19.jpg" alt="With our site’s Green Team" loading="lazy"><figcaption>With our site’s Green Team</figcaption></figure><figure><img src="p16.jpg" alt="Donating 3,200+ cocoa seedlings to local cocoa farmers" loading="lazy"><figcaption>Donating 3,200+ cocoa seedlings to local cocoa farmers</figcaption></figure></div><div class="body"><small>Sustainability</small><h3>Global Green Team &amp; circular economy</h3><p>Founded and led our site’s Green Team, held a donation of 3,200+ cocoa seedling polybags to local cocoa farmers, gave dry bean waste back to farmers, and partnered to turn unused trial beans into chocolate.</p><div class="out">Waste turned into community value</div></div></article>
   </div>
@@ -529,8 +574,8 @@ footer .open i{flex:none;width:10px;height:10px;border-radius:50%;background:#5e
     </div>
     <h3 class="subh">Certifications</h3>
     <div class="certs">
-      <div class="crt done"><span class="ci2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 9h10M7 12h6"/><circle cx="17" cy="17" r="3"/><path d="M16 19.5V22l1-.6 1 .6v-2.5"/></svg></span><div><b>Greenhouse Gas (GHG)</b><small>SGS</small></div><em>Completed</em></div>
-      <div class="crt prog"><span class="ci2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 9h10M7 12h6"/><circle cx="17" cy="17" r="3"/><path d="M16 19.5V22l1-.6 1 .6v-2.5"/></svg></span><div><b>HACCP</b><small>SGS</small></div><em>In progress</em></div>
+      <div class="crt done"><span class="ci2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 9h10M7 12h6"/><circle cx="17" cy="17" r="3"/><path d="M16 19.5V22l1-.6 1 .6v-2.5"/></svg></span><div><b>Greenhouse Gases (GHG)</b><small>SGS</small></div><em>Completed</em></div>
+      <div class="crt prog"><span class="ci2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 9h10M7 12h6"/><circle cx="17" cy="17" r="3"/><path d="M16 19.5V22l1-.6 1 .6v-2.5"/></svg></span><div><b>Hazard Analysis and Critical Control Points (HACCP)</b><small>SGS</small></div><em>In progress</em></div>
       <div class="crt prog"><span class="ci2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 9h10M7 12h6"/><circle cx="17" cy="17" r="3"/><path d="M16 19.5V22l1-.6 1 .6v-2.5"/></svg></span><div><b>Lean Six Sigma Green Belt</b><small>SGS</small></div><em>In progress</em></div>
     </div>
     <h3 class="subh">Languages</h3>
@@ -540,13 +585,13 @@ footer .open i{flex:none;width:10px;height:10px;border-radius:50%;background:#5e
     </div>
     <h3 class="subh">Student leadership</h3>
     <div class="lead">
-      <div class="ld"><span class="ci2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/></svg></span><div><b>IAAS World · Project &amp; Science Team</b><small>2019 – 2020 · Campaigns and learning for 100+ members</small></div></div>
+      <div class="ld"><span class="ci2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/></svg></span><div><b>IAAS World · Project &amp; Science Team</b><small>2019 – 2020 · Ran global campaigns and agricultural learning programmes for 100+ members of the International Association of Students in Agricultural and Related Sciences</small></div></div>
       <div class="ld"><span class="ci2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V10"/><path d="M12 10c-3 0-5-2-5-5 3 0 5 2 5 5zM12 10c3 0 5-2 5-5-3 0-5 2-5 5zM12 15c-3 0-5-2-5-5 3 0 5 2 5 5zM12 15c3 0 5-2 5-5-3 0-5 2-5 5z"/></svg></span><div><b>ARSC · Fortified analog rice development</b><small>2019 · Developed a fortified analog rice product for people with anaemia and diabetes, alongside a microcontroller-based rice maker</small></div></div>
     </div>
   </div>
   <div>
     <h2>Awards</h2>
-    <ul class="awl"><li class="gold"><span class="md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M8.5 3h7l-2 6.5h-3z"/><path d="M12 12.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg></span><div><b>Managers’ Award</b><span>Overcoming Setbacks Through Innovation · Mondelēz International</span></div><em>2024</em></li><li class="gold"><span class="md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M8.5 3h7l-2 6.5h-3z"/><path d="M12 12.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg></span><div><b>Graduated cum laude</b><span>GPA 3.74 / 4.00 · Brawijaya University</span></div><em>2021</em></li><li class="gold"><span class="md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M8.5 3h7l-2 6.5h-3z"/><path d="M12 12.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg></span><div><b>1st Winner</b><span>National Scientific Writing Competition · IMATETANI</span></div><em>2021</em></li><li class="gold"><span class="md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M8.5 3h7l-2 6.5h-3z"/><path d="M12 12.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg></span><div><b>Best of the Best &amp; Gold Medal</b><span>National Paper Competition (paper &amp; poster) · Brawijaya University</span></div><em>2021</em></li><li class="gold"><span class="md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M8.5 3h7l-2 6.5h-3z"/><path d="M12 12.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg></span><div><b>1st Winner</b><span>Green Scientific Competition · EneRC, Semarang State University</span></div><em>2019</em></li><li class="bronze"><span class="md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M8.5 3h7l-2 6.5h-3z"/><path d="M12 12.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg></span><div><b>3rd Winner</b><span>EINSTEIN Paper Contest (Southeast Asia) · Surabaya State University</span></div><em>2019</em></li><li class="teal"><span class="md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M8.5 3h7l-2 6.5h-3z"/><path d="M12 12.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg></span><div><b>3rd Runner-Up</b><span>Technology Industry, Indonesian Student Entrepreneurship · Ministry of Education and Culture</span></div><em>2019</em></li><li class="teal"><span class="md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M8.5 3h7l-2 6.5h-3z"/><path d="M12 12.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg></span><div><b>3rd Runner-Up</b><span>Brawijaya Essay Competition · RKIM</span></div><em>2019</em></li></ul>
+    <ul class="awl"><li class="gold"><span class="md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M8.5 3h7l-2 6.5h-3z"/><path d="M12 12.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg></span><div><b>Managers’ Award</b><span>Overcoming Setbacks Through Innovation · Mondelēz International</span></div><em>2024</em></li><li class="gold"><span class="md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M8.5 3h7l-2 6.5h-3z"/><path d="M12 12.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg></span><div><b>Graduated cum laude</b><span>GPA 3.74 / 4.00 · Brawijaya University</span></div><em>2021</em></li><li class="gold"><span class="md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M8.5 3h7l-2 6.5h-3z"/><path d="M12 12.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg></span><div><b>1st Winner</b><span>National Scientific Writing Competition · IMATETANI</span></div><em>2021</em></li><li class="gold"><span class="md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M8.5 3h7l-2 6.5h-3z"/><path d="M12 12.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg></span><div><b>Best of the Best</b><span>National Paper Competition · Brawijaya University</span></div><em>2021</em></li><li class="gold"><span class="md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M8.5 3h7l-2 6.5h-3z"/><path d="M12 12.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg></span><div><b>Gold Medal</b><span>National Paper Competition (paper &amp; poster) · Brawijaya University</span></div><em>2021</em></li><li class="gold"><span class="md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M8.5 3h7l-2 6.5h-3z"/><path d="M12 12.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg></span><div><b>1st Winner</b><span>Green Scientific Competition · EneRC, Semarang State University</span></div><em>2019</em></li><li class="bronze"><span class="md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M8.5 3h7l-2 6.5h-3z"/><path d="M12 12.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg></span><div><b>3rd Winner</b><span>EINSTEIN Paper Contest (Southeast Asia) · Surabaya State University</span></div><em>2019</em></li><li class="teal"><span class="md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M8.5 3h7l-2 6.5h-3z"/><path d="M12 12.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg></span><div><b>3rd Runner-Up</b><span>Technology Industry, Indonesian Student Entrepreneurship · Ministry of Education and Culture</span></div><em>2019</em></li><li class="teal"><span class="md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M8.5 3h7l-2 6.5h-3z"/><path d="M12 12.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg></span><div><b>3rd Runner-Up</b><span>Brawijaya Essay Competition · RKIM</span></div><em>2019</em></li></ul>
   </div>
 </div></section>
 
@@ -679,6 +724,40 @@ footer .open i{flex:none;width:10px;height:10px;border-radius:50%;background:#5e
     const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){ew.classList.add('in');io.disconnect();}});},{threshold:0.2});
     io.observe(ew);
   } else if(ew){ew.classList.add('in');}
+}
+</script>
+<script>
+{
+  const b=document.getElementById('themeBtn'), r=document.documentElement;
+  const sync=()=>{const d=r.getAttribute('data-mode')==='dark';b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');};
+  if(b){
+    sync();
+    b.addEventListener('click',()=>{
+      const next=r.getAttribute('data-mode')==='dark'?'light':'dark';
+      r.setAttribute('data-mode',next);
+      try{localStorage.setItem('ilmi-theme',next);}catch(e){}
+      sync();
+    });
+  }
+}
+</script>
+<script>
+{
+  const nav=document.getElementById('topnav'), bar=document.getElementById('progBar'), links=[...document.querySelectorAll('#navLinks a')];
+  let ticking=false;
+  const upd=()=>{
+    const h=document.documentElement.scrollHeight-innerHeight, y=scrollY;
+    if(bar) bar.style.transform='scaleX('+(h>0?Math.min(1,y/h):0)+')';
+    if(nav) nav.classList.toggle('scrolled',y>8);
+    let cur=null;
+    links.forEach(a=>{const t=document.querySelector(a.getAttribute('href')); if(t&&t.getBoundingClientRect().top<innerHeight*0.35) cur=a;});
+    links.forEach(a=>a.classList.toggle('on',a===cur));
+    if(cur&&cur.dataset.was!=='1'){links.forEach(a=>a.dataset.was='');cur.dataset.was='1';const box=cur.parentElement;if(box.scrollWidth>box.clientWidth){box.scrollTo({left:cur.offsetLeft-box.clientWidth/2+cur.clientWidth/2,behavior:'smooth'});}}
+    ticking=false;
+  };
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});
+  addEventListener('resize',upd);
+  upd();
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
